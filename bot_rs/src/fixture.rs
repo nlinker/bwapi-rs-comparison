@@ -41,10 +41,16 @@ pub fn dump(cx: Context<'_, '_>) {
         game.ground_height(bwapi::TilePosition::new(x, y))
     });
 
+    // The players come from an unordered_set: whichever the iteration
+    // yields first is random per run. Pick by the map-stable start
+    // location instead, so the dumped enemy is always the same player.
     let enemy = game
         .enemies()
         .iter(cx)
-        .next()
+        .min_by_key(|enemy| {
+            let at = enemy.start_location();
+            (at.y, at.x)
+        })
         .map_or_else(|| "-".to_owned(), |enemy| enemy.race().id().to_string());
     let at = me.start_location();
     writeln!(out, "start {} {},{} enemy {enemy}", me.race().id(), at.x, at.y).unwrap();
@@ -52,11 +58,14 @@ pub fn dump(cx: Context<'_, '_>) {
     // The game serves the neutrals from an unordered_set: their order and
     // their unit ids vary between runs, while the answers of the tests
     // depend on both. A canonical order by position with ids renumbered
-    // from 1 makes the fixture reproducible.
+    // from 1 makes the fixture reproducible. Two units can share a tile
+    // (Sparkle stacks a geyser and a neutral on one), so the tie breaks
+    // by position and type - never by the run-random unit id.
     let mut neutrals: Vec<_> = game.static_neutral_units().iter(cx).collect();
     neutrals.sort_by_key(|unit| {
         let tile = unit.initial_tile_position();
-        (tile.y, tile.x, unit.id())
+        let position = unit.initial_position();
+        (tile.y, tile.x, position.y, position.x, unit.initial_type().id())
     });
     writeln!(out, "neutrals {}", neutrals.len()).unwrap();
     for (i, unit) in neutrals.iter().enumerate() {
