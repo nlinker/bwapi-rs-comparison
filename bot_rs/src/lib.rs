@@ -13,7 +13,7 @@ use bwapi::{Bot, Context, Flag, UnitSet};
 
 use crate::log::Logger;
 
-pub struct TestBot<'game> {
+pub struct BotRs<'game> {
     own_units: UnitSet<'game>,
     minerals: UnitSet<'game>,
     map: bwapi_sdk::bwem::Map,
@@ -40,7 +40,7 @@ fn unix_ms() -> u128 {
 }
 
 //
-impl<'game> Bot<'game> for TestBot<'game> {
+impl<'game> Bot<'game> for BotRs<'game> {
     fn on_start(cx: Context<'_, 'game>) -> Self {
         let game = cx.game();
         // The game speed comes from bwapi.ini (speed_override).
@@ -147,4 +147,4 @@ impl<'game> Bot<'game> for TestBot<'game> {
     }
 }
 
-bwapi::bot!(TestBot);
+bwapi::bot!(BotRs);

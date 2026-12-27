@@ -309,10 +309,10 @@ void DumpModule::dump() const
             << "\n";
     }
 
-    // The choke log in the format of testbot's testbot-chokes.log: choke
+    // The choke log in the format of bot_rs's bot_rs-chokes.log: choke
     // geometry compared live against the port
     {
-        std::ofstream chokes("bwapi-data/bwembot-chokes.log", std::ios::binary);
+        std::ofstream chokes("bwapi-data/bot_c-chokes.log", std::ios::binary);
         std::set<int> seen;
         for (const auto & area : BWEM::Map::Instance().Areas())
             for (const auto choke : area.ChokePoints())
@@ -422,10 +422,10 @@ void DumpModule::dump() const
 }
 
 // ---------------------------------------------------------------------------
-// The overlay PNGs, one pixel per walk tile, in the protocol of the testbot
+// The overlay PNGs, one pixel per walk tile, in the protocol of the bot_rs
 // render: the images must agree pixel by pixel, a validation of the BWEM
 // port. The drawing code comes from Microwave's MapTools::renderMapOverlay;
-// the natural and the third use the testbot algorithm ( Microwave picked
+// the natural and the third use the bot_rs algorithm ( Microwave picked
 // them through InformationManager, which is what once made Benzene differ
 // in 104 pixels of the base boxes ).
 // PARITY_OVERLAYS switches the whole section off: the Linux cross build
@@ -485,7 +485,7 @@ namespace
 
     // The natural and the third: the bases closest to home by ground,
     // excluding starting locations and each other. The same choice the
-    // testbot render marks yellow and purple.
+    // bot_rs render marks yellow and purple.
     struct Expansions
     {
         const BWEM::Base * natural = nullptr;

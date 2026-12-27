@@ -529,7 +529,7 @@ pub fn dump_choke_points(map: &Map) {
             ));
         }
     }
-    let _ = std::fs::write(crate::paths::data_path("testbot-chokes.log"), text);
+    let _ = std::fs::write(crate::paths::data_path("bot_rs-chokes.log"), text);
 }
 
 /// The own expansions, found once at the match start.
